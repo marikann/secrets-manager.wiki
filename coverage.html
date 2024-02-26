@@ -203,7 +203,7 @@
 				
 				<option value="file73">github.com/vmware-tanzu/secrets-manager/core/log/rpc/url.go (100.0%)</option>
 				
-				<option value="file74">github.com/vmware-tanzu/secrets-manager/core/log/std/envinfo.go (100.0%)</option>
+				<option value="file74">github.com/vmware-tanzu/secrets-manager/core/log/std/envinfo.go (97.3%)</option>
 				
 				<option value="file75">github.com/vmware-tanzu/secrets-manager/core/log/std/log.go (58.8%)</option>
 				
@@ -7292,10 +7292,16 @@ func printAdditionalInformation(info map[string]string) <span class="cov8" title
 func printFormattedInfo(id *string, info map[string]string) <span class="cov8" title="1">{
         infoKeys := sortKeys(info)
         maxLength := getMaxEnvVarLength(infoKeys)
+        idp := ""
+        if id == nil </span><span class="cov0" title="0">{
+                idp = "&lt;nil&gt;"
+        }</span> else<span class="cov8" title="1"> {
+                idp = *id
+        }</span>
 
-        for _, key := range infoKeys </span><span class="cov8" title="1">{
+        <span class="cov8" title="1">for _, key := range infoKeys </span><span class="cov8" title="1">{
                 padding := strings.Repeat(" ", maxLength-len(key))
-                fmt.Printf("%s%s: %s\n", padding, toCustomCase(key), info[key])
+                fmt.Printf("%s%s%s: %s\n", idp, padding, toCustomCase(key), info[key])
         }</span>
 }
 
